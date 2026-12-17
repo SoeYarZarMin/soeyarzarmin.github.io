@@ -1,135 +1,347 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Soe Yar Zar Min | Portfolio</title>
-    <style>
-        :root {
-            --primary: #2563eb;
-            --dark: #1e293b;
-            --light: #f8fafc;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soe Yar Zar Min | UX/UI Designer &amp; Front-End Developer</title>
+  <meta name="description" content="Portfolio of Soe Yar Zar Min, an IT student at Payap University who designs simple, clean interfaces and builds them with code.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #14213d;
+      --muted: #5b6678;
+      --line: #e3e8ef;
+      --navy: #1f3b57;
+      --accent: #0e9f5a;
+      --accent-soft: #e4f6ec;
+      --shadow: 0 1px 2px rgba(20,33,61,.06), 0 8px 24px rgba(20,33,61,.06);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1520;
+        --surface: #151f2e;
+        --text: #e8edf5;
+        --muted: #9aa7ba;
+        --line: #243246;
+        --navy: #cfe0f3;
+        --accent: #3ddc97;
+        --accent-soft: #123327;
+        --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(1080px, 92%); margin-inline: auto; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100; }
+    .skip:focus { left: 8px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-        body { 
-            font-family: 'Inter', sans-serif; 
-            margin: 0; 
-            color: var(--dark);
-            background-color: #9966CC;
-        }
+    /* Navigation */
+    header.nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-weight: 800; text-decoration: none; letter-spacing: -.01em; }
+    .brand span { color: var(--accent); }
+    .nav ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+    .nav ul a { text-decoration: none; padding: 8px 14px; border-radius: 999px; font-size: .92rem; font-weight: 500; color: var(--muted); }
+    .nav ul a:hover { background: var(--accent-soft); color: var(--text); }
 
-        nav { 
-            position: fixed; top: 0; width: 100%; background: #660099;
-            display: flex; justify-content: center; padding: 1rem 0;
-        }
+    /* Hero */
+    .hero { padding: 72px 0 56px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: .85rem; padding: 6px 14px; border-radius: 999px; }
+    .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -.03em; margin: 18px 0 14px; font-weight: 800; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 56ch; margin: 0 0 28px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-block; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1.5px solid var(--navy); transition: transform .15s, box-shadow .15s; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .photo { justify-self: center; position: relative; }
+    .photo img { width: min(320px, 70vw); aspect-ratio: 4/5; object-fit: cover; border-radius: 28px; box-shadow: var(--shadow); }
+    .photo::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 2px solid var(--accent); border-radius: 28px; z-index: -1; }
 
-        nav a { 
-            color: #ffcccc; text-decoration: none; margin: 0 15px; 
-            cursor: pointer; font-weight: 600;
-        }
+    /* Sections */
+    section { padding: 56px 0; }
+    .eyebrow { color: var(--accent); font-weight: 700; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); letter-spacing: -.02em; margin: 8px 0 28px; line-height: 1.2; }
+    h3 { margin: 0 0 6px; font-size: 1.15rem; letter-spacing: -.01em; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+    .grid { display: grid; gap: 20px; }
+    .g2 { grid-template-columns: repeat(2, 1fr); }
+    .g3 { grid-template-columns: repeat(3, 1fr); }
+    .g4 { grid-template-columns: repeat(4, 1fr); }
+    .muted { color: var(--muted); }
 
-        .page { 
-            display: none; min-height: 100vh; width: 100%; 
-            padding: 100px 20px 40px;
-            flex-direction: column; align-items: center; justify-content: center;
-        }
+    .about { display: grid; grid-template-columns: 1.3fr .7fr; gap: 24px; }
+    .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .facts b { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
 
-        .active { display: flex; }
+    .step .num { width: 38px; height: 38px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 800; margin-bottom: 14px; }
+    .step p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: .88rem; font-weight: 500; }
 
-        #splash { 
-            background: #110033; 
-            color: white; text-align: center;
-        }
+    /* Project case studies */
+    .project { margin-bottom: 28px; }
+    .project .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .tag { background: var(--accent-soft); color: var(--accent); font-size: .8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+    .project p { margin: 0 0 14px; }
+    .project h4 { margin: 22px 0 8px; font-size: .95rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .project ul { margin: 0 0 12px; padding-left: 20px; }
+    .project li { margin-bottom: 6px; }
+    figure { margin: 20px 0 0; }
+    figure a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+    figure img { width: 100%; height: auto; }
+    figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; }
+    .compare { display: grid; grid-template-columns: 1fr; gap: 4px; }
 
-        .grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px; max-width: 1000px;
-        }
+    .skills h3 { margin-bottom: 14px; }
+    .skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .skills li { background: var(--accent-soft); color: var(--text); padding: 6px 14px; border-radius: 10px; font-size: .92rem; font-weight: 500; }
 
-        .card {
-            background: #ccddff; padding: 30px; border-radius: 12px;
-        }
+    .timeline { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--line); display: grid; gap: 22px; }
+    .timeline li { position: relative; }
+    .timeline li::before { content: ""; position: absolute; left: -29px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); }
+    .timeline b { display: block; }
+    .timeline span { color: var(--muted); font-size: .93rem; }
 
-        form {
-            width: 100%; max-width: 500px; background: #ccddff;
-            padding: 30px; border-radius: 12px;
-        }
+    .contact { text-align: center; }
+    .contact .card { padding: 44px 28px; background: linear-gradient(135deg, var(--navy), #2a5a7a); color: #fff; border: none; }
+    @media (prefers-color-scheme: dark) { .contact .card { background: linear-gradient(135deg, #1b3550, #1d4a46); color: #fff; } }
+    .contact h2 { margin-top: 0; }
+    .contact p { color: #d5e3f1; margin: 0 auto 24px; max-width: 52ch; }
+    .contact .btn { border-color: #fff; color: #fff; }
+    .contact .btn.primary { background: #fff; color: #1f3b57; }
 
-        input, textarea {
-            width: 100%; padding: 12px; margin: 10px 0;
-        }
+    footer { padding: 28px 0 40px; text-align: center; color: var(--muted); font-size: .88rem; }
 
-        .btn { 
-            background: purple; color: white; border: none;
-            padding: 12px 30px; border-radius: 6px;
-            cursor: pointer;
-        }
-
-        h1 { font-size: 2.5rem; }
-        p.subtitle { max-width: 600px; text-align: center; }
-    </style>
+    @media (max-width: 860px) {
+      .hero .wrap, .about { grid-template-columns: 1fr; }
+      .photo { order: -1; }
+      .photo::before { display: none; }
+      .g3, .g4 { grid-template-columns: repeat(2, 1fr); }
+      .g2 { grid-template-columns: 1fr; }
+      .nav ul a { padding: 8px 10px; }
+    }
+    @media (max-width: 520px) {
+      .g3, .g4 { grid-template-columns: 1fr; }
+      .nav ul li:nth-child(n+4) { display: none; }
+      .card { padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+  </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-<nav>
-    <a onclick="showPage('splash')">Home</a>
-    <a onclick="showPage('about')">About Me</a>
-    <a onclick="showPage('services')">Skills</a>
-    <a onclick="showPage('contact')">Contact</a>
-</nav>
-
-<section id="splash" class="page active">
-    <h1>Hello, I'm Soe Soe 👋</h1>
-    <p>HND Computing Student at Payap University</p>
-    <button class="btn" onclick="showPage('services')">View My Skills</button>
-</section>
-
-<section id="about" class="page">
-    <h1>About Me</h1>
-    <p class="subtitle">
-        I completed my Diploma at YOUTH International College, Yangon and now continuing my Bachelor's Degree at Payap University.
-    </p>
-</section>
-
-<section id="services" class="page">
-    <h1>My Skills</h1>
-    <div class="grid">
-        <div class="card">
-            <h3>Web Development</h3>
-            <p>HTML, CSS, JavaScript basic knowledge</p>
-        </div>
-        <div class="card">
-            <h3>Programming</h3>
-            <p>Python and problem solving skills</p>
-        </div>
-        <div class="card">
-            <h3>Projects</h3>
-            <p>First Runner-Up – IoT Things Competition</p>
-        </div>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top">Soe Yar Zar Min<span>.</span></a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-</section>
+  </header>
 
-<section id="contact" class="page">
-    <h1>Contact Me</h1>
-    <form>
-        <input type="text" placeholder="Your Name">
-        <input type="email" placeholder="Your Email">
-        <textarea rows="5" placeholder="Message"></textarea>
-        <button class="btn">Send</button>
-    </form>
+  <main id="main">
+    <!-- HERO -->
+    <div class="hero" id="top">
+      <div class="wrap">
+        <div>
+          <span class="pill">Looking for a summer 2027 internship</span>
+          <h1>Hi, I'm Soe Yar Zar Min.<br><em>I design simple, clean interfaces.</em></h1>
+          <p class="lead">Aspiring UX/UI designer and front-end developer. I'm an Information Technology student at Payap University in Chiang Mai, and I love turning real problems into apps that are easy to use.</p>
+          <div class="btns">
+            <a class="btn primary" href="#projects">View my projects</a>
+            <a class="btn" href="mailto:soeyazar427@gmail.com">Email me</a>
+          </div>
+        </div>
+        <div class="photo">
+          <img src="images/profile.jpg" alt="Portrait of Soe Yar Zar Min" width="320" height="400">
+        </div>
+      </div>
+    </div>
 
-   <p style="margin-top:20px;">
-    📘 <a href="https://www.facebook.com/soe.yar.zar.min.971323" target="_blank">Facebook</a> <br>
-    📸 <a href="https://www.tiktok.com/@soe_soe016" target="_blank">TikTok</a>
-   </p>
-</section>
-    
-<script>
-function showPage(pageId) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById(pageId).classList.add('active');
-}
-</script>
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap">
+        <div class="eyebrow">About me</div>
+        <h2>Technology should be easy for everyone to use.</h2>
+        <div class="about">
+          <div class="card">
+            <p style="margin-top:0">I study Information Technology at Payap University, The International College. I am from Myanmar and now live and study in Chiang Mai, Thailand. I enjoy learning how systems work, and I like using that knowledge to design clear, simple interfaces.</p>
+            <p>In my Human-Computer Interaction class, I worked in a team to design an app that helps non-native English speakers ask for help in class. That project taught me to start with the user, test ideas, and keep improving the design from feedback.</p>
+            <p style="margin-bottom:0">I also write code, so I can design a screen and build it with HTML, CSS, and JavaScript.</p>
+          </div>
+          <div class="card">
+            <ul class="facts">
+              <li><b>Studying</b>Bachelor of Information Technology, Payap University</li>
+              <li><b>Earlier study</b>Diploma in Computing, YOUTH International College, Yangon</li>
+              <li><b>Location</b>Chiang Mai, Thailand</li>
+              <li><b>Languages</b>Burmese, English, Thai (basic)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- PROCESS -->
+    <section id="process">
+      <div class="wrap">
+        <div class="eyebrow">How I work</div>
+        <h2>A simple, user-centred design process</h2>
+        <div class="grid g4">
+          <div class="card step"><div class="num">1</div><h3>Understand</h3><p>Find out who the user is and what makes their task hard.</p></div>
+          <div class="card step"><div class="num">2</div><h3>Define</h3><p>Write a clear problem statement and a design goal.</p></div>
+          <div class="card step"><div class="num">3</div><h3>Prototype</h3><p>Sketch ideas, then build low-fidelity and high-fidelity prototypes in Figma.</p></div>
+          <div class="card step"><div class="num">4</div><h3>Improve</h3><p>Use feedback to fix problems and make the design better.</p></div>
+        </div>
+        <div class="chips" aria-label="Design principles I use">
+          <span class="chip">Layout</span><span class="chip">Visual hierarchy</span><span class="chip">Contrast</span><span class="chip">Spacing</span><span class="chip">Typography</span><span class="chip">Consistency</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="wrap">
+        <div class="eyebrow">Selected work</div>
+        <h2>Projects</h2>
+
+        <!-- Project 1 -->
+        <article class="card project">
+          <h3 style="font-size:1.5rem">Classroom Help App for Non-Native English Speakers</h3>
+          <div class="meta">
+            <span class="tag">UX/UI Design</span><span class="tag">Figma</span><span class="tag">Team project (4 members)</span><span class="tag">IT443 Human-Computer Interaction</span>
+          </div>
+          <p><b>The problem.</b> Students who are not native English speakers can find it hard to ask for help in class. They may miss the lecture while they type, or feel shy to speak in front of everyone.</p>
+          <p><b>The idea.</b> A mobile app where a student taps &ldquo;I'm lost&rdquo;, picks a reason, writes a question in their own language, checks the English translation, and sees a reply. The lecturer sees a live dashboard and can reply to one student or to the whole class.</p>
+
+          <h4>Step 1: Low-fidelity prototype</h4>
+          <figure>
+            <a href="images/lowfi.jpg" target="_blank" rel="noopener"><img src="images/lowfi.jpg" alt="Low-fidelity wireframes: a four-screen student flow and a two-screen lecturer flow" loading="lazy"></a>
+            <figcaption>Low-fidelity student flow (join class, say &ldquo;I'm lost&rdquo;, check the question, see the reply) and lecturer flow (live dashboard, reply).</figcaption>
+          </figure>
+
+          <h4>Step 2: High-fidelity prototype</h4>
+          <div class="compare">
+            <figure>
+              <a href="images/hifi_a.jpg" target="_blank" rel="noopener"><img src="images/hifi_a.jpg" alt="High-fidelity student screens in Figma" loading="lazy"></a>
+              <figcaption>High-fidelity student screens.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/hifi_b.jpg" target="_blank" rel="noopener"><img src="images/hifi_b.jpg" alt="High-fidelity lecturer screens and design iteration notes in Figma" loading="lazy"></a>
+              <figcaption>High-fidelity lecturer screens and our design iteration notes.</figcaption>
+            </figure>
+          </div>
+
+          <h4>What changed after feedback</h4>
+          <ul>
+            <li><b>Privacy:</b> the first design was anonymous only. Students can now choose &ldquo;Lecturer only&rdquo; or &ldquo;Anonymous&rdquo;.</li>
+            <li><b>Speed:</b> typing in class made students miss the lecture. Now it takes one tap on a reason, plus &ldquo;Which word?&rdquo;.</li>
+            <li><b>Translation:</b> a check screen shows the English version and a translation back before sending.</li>
+            <li><b>Feedback:</b> added status (Sent, Seen, Answered) and a lecturer reply screen.</li>
+            <li><b>Look:</b> modern colours and rounded cards for young university students.</li>
+          </ul>
+          <div class="btns" style="margin-top:18px">
+            <a class="btn primary" href="https://www.figma.com/design/kVGvI1h4dkf9YAROxhmrQJ/IT443-Team-C---Low-Fidelity-Prototype" target="_blank" rel="noopener">Open the Figma prototype</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card project">
+          <h3 style="font-size:1.5rem">ABC Motorbike Rental &mdash; Rental Information System</h3>
+          <div class="meta">
+            <span class="tag">Desktop UI</span><span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">IT211 Object-Oriented Programming</span>
+          </div>
+          <p>A desktop application for a vehicle rental business. Staff enter the customer details, choose a vehicle, and add it to an order. The app has three tabs: <b>Order</b>, <b>Invoice</b>, and <b>Sales Summary Report</b>.</p>
+          <h4>Design choices</h4>
+          <ul>
+            <li>The form is split into clear sections (Customer, Vehicle, Order items, Order information), so staff always know where to look.</li>
+            <li>Input hints such as &ldquo;up to 25 characters&rdquo; and &ldquo;4 digits (1000 - 9999)&rdquo; help users enter the right data.</li>
+            <li>Action buttons use clear labels and colours: blue to add, green to proceed, red to cancel.</li>
+          </ul>
+          <figure>
+            <a href="images/motorbike.jpg" target="_blank" rel="noopener"><img src="images/motorbike.jpg" alt="Order screen of the ABC Motorbike Rental JavaFX application" loading="lazy"></a>
+            <figcaption>The Order screen of the JavaFX application.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="eyebrow">What I can do</div>
+        <h2>Skills</h2>
+        <div class="grid g2 skills">
+          <div class="card">
+            <h3>Design</h3>
+            <ul>
+              <li>Figma</li><li>Wireframes</li><li>Prototyping</li><li>Design thinking</li><li>User-centred design</li><li>Layout and hierarchy</li><li>Clean, simple UI</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Development</h3>
+            <ul>
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Java</li><li>JavaFX</li><li>Python (basic)</li><li>Git &amp; GitHub</li><li>VS Code</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & ACHIEVEMENTS -->
+    <section id="background">
+      <div class="wrap">
+        <div class="eyebrow">Background</div>
+        <h2>Education and achievements</h2>
+        <div class="card">
+          <ul class="timeline">
+            <li><b>Bachelor of Information Technology</b><span>Payap University, The International College, Chiang Mai &mdash; expected graduation January 2028</span></li>
+            <li><b>Diploma in Computing</b><span>YOUTH International College, Yangon, Myanmar</span></li>
+            <li><b>Second Runner-up, IoT Competition</b><span>Youth International College</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <div class="card">
+          <h2>Let's work together</h2>
+          <p>I'm looking for an internship where I can learn from a real product team and help design apps that people enjoy using. Send me a message, I'd love to talk.</p>
+          <div class="btns" style="justify-content:center">
+            <a class="btn primary" href="mailto:soeyazar427@gmail.com">soeyazar427@gmail.com</a>
+            <a class="btn" href="https://github.com/SoeYarZarMin" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">&copy; 2026 Soe Yar Zar Min &middot; Chiang Mai, Thailand</div>
+  </footer>
 </body>
 </html>
