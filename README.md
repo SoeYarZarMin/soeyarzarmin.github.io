@@ -1,4 +1,4 @@
-<img src="CV.jpg" alt="Soe Yar Zar Min" width="150" align="right">
+<img src="profile.jpg" alt="Soe Yar Zar Min" width="150" align="right">
 
 # Soe Yar Zar Min
 
