@@ -343,5 +343,22 @@
   <footer>
     <div class="wrap">&copy; 2026 Soe Yar Zar Min &middot; Chiang Mai, Thailand</div>
   </footer>
+  <script>
+    /* Images work whether they sit in the main folder or in an "images" folder */
+    (function () {
+      function retry(img) {
+        if (img.dataset.retry) return;
+        img.dataset.retry = "1";
+        var name = img.getAttribute("src");
+        img.src = "images/" + name;
+        var a = img.closest("a");
+        if (a) a.setAttribute("href", "images/" + name);
+      }
+      document.querySelectorAll("img").forEach(function (img) {
+        img.addEventListener("error", function () { retry(img); });
+        if (img.complete && img.naturalWidth === 0) retry(img);
+      });
+    })();
+  </script>
 </body>
 </html>
